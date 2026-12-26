@@ -1,0 +1,67 @@
+:root{--cal:#efe9da;--azul:#1b4f9c;--azul2:#123a78;--verm:#d2342a;--tinta:#191b22;--am:#f6c02c;--papel:#f7f2e4}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--tinta);font:500 16px/1.45 Archivo,system-ui,sans-serif;background-color:var(--cal);background-image:var(--reboco),linear-gradient(#f3eee1,#e6deca);min-height:100vh;overflow-x:hidden}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--am);outline-offset:3px;box-shadow:0 0 0 3px var(--tinta)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.muro{max-width:1240px;margin:0 auto;padding:0 28px}
+
+/* letreiro pintado direto na parede */
+.topo{padding-block:40px 34px;display:grid;grid-template-columns:minmax(0,1fr) 372px;gap:44px;align-items:center}
+h1{margin:0;font:400 clamp(50px,11.8vw,158px)/.84 Shrikhand,serif;color:var(--verm);letter-spacing:-.01em;transform:rotate(-3deg);transform-origin:0 60%;text-shadow:1px 1px 0 var(--cal),2px 2px 0 var(--cal),3px 3px 0 var(--cal),5px 5px 0 var(--azul),6px 6px 0 var(--azul),7px 7px 0 var(--azul),8px 8px 0 var(--azul)}
+h1 small{display:block;font-size:.34em;color:var(--azul);text-shadow:none;line-height:1.1;margin-left:.15em}
+.sub{margin:30px 0 0 6px;font-weight:700;font-size:18px;max-width:34ch;color:var(--azul2)}
+
+/* placa do código: chapa de portão, presa com arame */
+.placa{position:relative;background:var(--azul);color:#fff;border-radius:6px;padding:22px 22px 20px;border:3px solid #fff;outline:3px solid var(--azul);transform:rotate(1.2deg);box-shadow:0 10px 0 -4px rgba(20,24,40,.2)}
+.placa::before,.placa::after{content:"";position:absolute;top:8px;width:9px;height:9px;border-radius:50%;background:#0b2550;box-shadow:inset 1px 1px 0 #6d93cf}
+.placa::before{left:8px}.placa::after{right:8px}
+.placa h2{margin:0 0 12px;font:400 25px/1.05 Shrikhand,serif;text-align:center}
+.cod{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.cod i{height:62px;border-radius:4px;background:#fff;color:var(--tinta);display:grid;place-items:center;font:400 34px/1 Anton,sans-serif}
+.cod.f i.on{background:var(--am)}
+.cod input{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;text-transform:uppercase}
+.cod input:focus-visible{outline:0}
+.cod:focus-within{outline:3px solid var(--am);outline-offset:4px;border-radius:4px}
+.res{min-height:24px;margin-top:12px;font-size:15px;text-align:center}
+.res .achou{display:flex;align-items:center;gap:12px;text-align:left;background:#fff;color:var(--tinta);border-radius:4px;padding:8px;margin-top:6px;text-decoration:none}
+.achou svg{width:48px;height:48px;flex:none}.achou b{display:block;line-height:1.15}.achou span{flex:1;font-size:14px}.achou em{font:400 17px/1 Anton,sans-serif;background:var(--verm);color:#fff;padding:11px 13px;border-radius:3px;text-transform:uppercase}
+
+/* faixa pintada com os filtros */
+.faixa{background:var(--azul);background-image:var(--reboco);color:#fff;border-block:6px solid var(--verm);position:sticky;top:0;z-index:20}
+.faixa .muro{display:flex;flex-wrap:wrap;align-items:center;gap:10px 26px;padding-block:12px}
+.grupo{display:flex;align-items:center;gap:6px;margin:0;border:0;padding:0}
+.rot{font-weight:700;margin-right:4px}
+.qt{display:flex;align-items:center;background:#fff;color:var(--tinta);border-radius:4px;overflow:hidden}
+.qt button{width:44px;height:44px;border:0;background:none;font:400 24px/1 Anton,sans-serif}.qt button:active{background:var(--am)}
+.qt output{min-width:58px;text-align:center;font:400 22px/1 Anton,sans-serif}
+.op{height:44px;padding:0 14px;border:2px solid rgba(255,255,255,.5);background:none;border-radius:4px;font-weight:700;color:#fff}
+.op[aria-pressed=true]{background:#fff;color:var(--azul2);border-color:#fff}
+.sorte{margin-left:auto;height:48px;padding:0 20px;border:0;border-radius:4px;background:var(--am);color:var(--tinta);font:400 19px/1 Anton,sans-serif;text-transform:uppercase;letter-spacing:.02em;box-shadow:0 4px 0 #9c7308}
+.sorte:active{transform:translateY(4px);box-shadow:none}
+
+.parede{padding:26px 28px 80px}
+.proibido{font:400 clamp(21px,3.7vw,46px)/1 "Allerta Stencil",sans-serif;color:var(--azul);opacity:.85;text-transform:uppercase;text-align:center;margin:4px 0 -5px;transform:rotate(-1deg);letter-spacing:.03em}
+.cartazes{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 14px}
+.brv{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:40px}
+.nada{font-weight:700;font-size:18px;text-align:center;padding:30px 0;margin:0}
+footer{background:var(--azul2);color:#dfe8f7;background-image:var(--reboco);padding:30px 0 38px;font-size:15px}
+footer p{margin:0;max-width:60ch}
+
+/* escolha feita */
+dialog{border:0;padding:0;background:none;max-width:min(430px,92vw);width:100%;overflow:visible}
+dialog::backdrop{background:rgba(14,18,32,.82)}
+.sai{display:grid;gap:14px;text-align:center;color:#fff}
+.sai .cz{transform:rotate(-1.5deg)}
+.sai .cz{text-align:left}
+.sai .bts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.bt{height:54px;border:0;border-radius:4px;background:#fff;color:var(--tinta);font:400 19px/54px Anton,sans-serif;text-transform:uppercase;text-decoration:none;text-align:center}
+.bt.v{background:var(--verm);color:#fff}
+.sai .fx{background:none;border:0;color:#fff;font-weight:700;text-decoration:underline;height:44px}
+
+@media(max-width:1020px){.topo{grid-template-columns:1fr;gap:34px}.placa{max-width:440px}.cartazes{grid-template-columns:repeat(3,minmax(0,1fr))}.brv{grid-template-columns:repeat(2,minmax(0,1fr))}.sorte{margin-left:0}}
+@media(max-width:700px){.muro,.parede{padding-inline:14px}.topo{padding-block:28px 24px}h1{font-size:18vw}.sub{font-size:17px;margin-top:24px}
+.faixa{position:static}.faixa .muro{gap:12px}.grupo{width:100%}.rot{flex:1}.clima .rot{display:none}.op{flex:1;padding:0 6px}.sorte{width:100%;height:54px}
+.cartazes{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 8px}.brv{margin-top:26px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

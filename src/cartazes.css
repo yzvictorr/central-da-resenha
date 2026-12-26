@@ -1,0 +1,31 @@
+/* cada cartaz é um lambe-lambe: papel com borda rasgada, fundo próprio do jogo e a marca do jogo */
+.cz{position:relative;display:flex;flex-direction:column;aspect-ratio:3/3.75;color:var(--t,#fff);text-decoration:none;isolation:isolate;filter:drop-shadow(0 2px 1px rgba(20,20,30,.35));transform:rotate(var(--r,0deg));transition:transform .18s}
+.cz>.fd{position:absolute;inset:0;z-index:-1;overflow:hidden;background:var(--f);clip-path:var(--rasgo)}
+.cz>.fd::before{content:"";position:absolute;inset:0;background:var(--bg)}
+.cz>.fd::after{content:"";position:absolute;inset:0;background-image:var(--vinco);background-size:100% 100%;mix-blend-mode:soft-light;opacity:.5}
+.cz svg.marca{display:block;width:100%;height:auto}
+.cz .mc{flex:1;display:grid;place-items:center;padding:4% 1% 0}
+.cz .tx{padding:0 8% 8%;display:grid;gap:9px}
+.cz p{margin:0;font-weight:600;font-size:15px;line-height:1.3;text-wrap:pretty}
+.cz .fi{display:flex;flex-wrap:wrap;gap:2px 12px;font:700 14px/1.3 Archivo,sans-serif;border-top:2px solid currentColor;padding-top:8px}
+.cz .fi b{font:400 19px/1.05 Anton,sans-serif}
+a.cz:hover{transform:rotate(0) scale(1.025);z-index:3}
+li.fora .cz{filter:grayscale(1) brightness(1.05);opacity:.32}
+li.gira .cz{transform:rotate(0) scale(1.05);z-index:4;filter:drop-shadow(0 0 0 #000) drop-shadow(0 10px 8px rgba(20,20,30,.5))}
+.brv .cz{aspect-ratio:16/8.5}.brv .mc{padding:3% 16% 0}.brv .tx{padding:0 5% 5%}
+.selo{position:absolute;right:-6px;top:14px;background:#fff;color:#191b22;font:400 17px/1 "Allerta Stencil",sans-serif;padding:9px 12px;transform:rotate(5deg);border:2px solid #191b22}
+
+.c-bi{--f:#0b4d3a;--bg:radial-gradient(120% 60% at 50% 32%,rgba(255,255,255,.2),transparent 60%),repeating-linear-gradient(90deg,#0f6b4c 0 12.5%,#0c5b41 12.5% 25%)}
+.c-bi .fd{box-shadow:inset 0 0 0 0}.c-bi .fd i{position:absolute;inset:0;border:14px solid;border-image:repeating-linear-gradient(90deg,#e23a3a 0 28px,#f6c02c 28px 56px,#fff 56px 84px,#2c6bd1 84px 112px,#101c33 112px 116px) 14}
+.c-conc{--f:#0f4a34;--bg:radial-gradient(90% 60% at 50% 38%,#1c7a55,transparent),linear-gradient(#0f4a34,#093022)}
+.c-guerra{--f:#0d2140;--bg:radial-gradient(75% 42% at 50% 36%,#2a5f9f,transparent),repeating-linear-gradient(0deg,rgba(160,200,255,.13) 0 1px,transparent 1px 30px),repeating-linear-gradient(90deg,rgba(160,200,255,.13) 0 1px,transparent 1px 30px),linear-gradient(#12305a,#0a1a33)}
+.c-comprado{--f:#14070a;--bg:linear-gradient(transparent 45%,#14070a 74%),conic-gradient(from 158deg at 50% -8%,transparent 0 6deg,rgba(255,232,190,.34) 9deg 35deg,transparent 38deg),radial-gradient(80% 34% at 50% 100%,#5a0f18,transparent),linear-gradient(#200a0f,#0e0506)}
+.c-vida{--f:#1c4590;--bg:radial-gradient(70% 34% at 50% 33%,rgba(130,180,255,.55),transparent),repeating-conic-gradient(from 0deg at 50% 33%,#2456ad 0 10deg,#1c4793 10deg 20deg)}
+.c-kings{--f:#0c0a07;--bg:radial-gradient(66% 38% at 50% 34%,rgba(227,173,54,.42),transparent),repeating-linear-gradient(45deg,rgba(227,173,54,.13) 0 1px,transparent 1px 17px),repeating-linear-gradient(-45deg,rgba(227,173,54,.13) 0 1px,transparent 1px 17px),linear-gradient(#1c1710,#0a0806)}
+.c-prancheta{--f:#c69355;--t:#2a1708;--bg:repeating-linear-gradient(92deg,rgba(90,50,15,.16) 0 2px,transparent 2px 11px,rgba(255,230,180,.13) 11px 13px,transparent 13px 27px),linear-gradient(#d3a266,#b98045)}
+.c-sintonia{--f:#0f0626;--bg:repeating-radial-gradient(circle at 50% 34%,transparent 0 17px,rgba(255,60,200,.3) 17px 18.5px,transparent 18.5px 34px,rgba(0,225,255,.26) 34px 35.5px),linear-gradient(#1b0a3c,#0b0420)}
+.c-rebaixados{--f:#8fbfc4;--t:#14202b;--bg:linear-gradient(transparent 91%,#e5342b 91%),repeating-linear-gradient(#9ccbd0 0 34px,#89bbc1 34px 68px)}
+.c-rebaixados .tx{color:#14202b}
+.c-vestiario{--f:#ffd93b;--t:#1a1014;--bg:radial-gradient(circle,#ffb300 27%,transparent 30%) 0 0/15px 15px}
+.c-vestiario .fd i{position:absolute;inset:0;background:linear-gradient(rgba(255,217,59,0) 40%,#ffd93b 78%)}
+@media(max-width:700px){.cz p{font-size:13.5px}.cz .tx{gap:7px;padding-bottom:9%}.cz .fi{font-size:13px}.cz .fi b{font-size:16px}.cz{aspect-ratio:auto;height:100%;min-height:62vw}.cz .mc{padding-bottom:12px}.brv{grid-template-columns:1fr!important}.brv .cz{min-height:0;aspect-ratio:auto}.brv .mc{padding-inline:12%}.c-bi .fd i{border-width:9px}}

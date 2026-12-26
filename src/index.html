@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Central da Resenha</title>
+<meta name="description" content="Todos os jogos de futebol da turma num lugar só. Escolha pelo tamanho do grupo ou entre com o código da sala.">
+<meta property="og:title" content="Central da Resenha"><meta property="og:description" content="Todos os jogos de futebol da turma num lugar só.">
+<meta name="theme-color" content="#1b4f9c">
+<link rel="icon" type="image/svg+xml" href="icon.svg"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Allerta+Stencil&family=Anton&family=Archivo:wght@500;600;700&family=Shrikhand&display=swap" rel="stylesheet">
+<style>/*CSS*/</style></head><body>
+<header class="muro topo"><div><h1><small>Central da</small>Resenha</h1><p class="sub">Todos os jogos da turma no mesmo muro. Escolha um cartaz e chame o pessoal.</p></div>
+<section class="placa"><h2>Recebeu um código?</h2><div class="cod f"><i></i><i></i><i></i><i></i><label class="vh" for="code">Código da sala, 4 letras</label><input id="code" type="text" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" inputmode="text"></div><div class="res" id="res" role="status">Digite as 4 letras e eu acho o jogo.</div></section></header>
+<div class="faixa"><div class="muro">
+<div class="grupo"><span class="rot" id="rq">Quantos vão jogar?</span><div class="qt" role="group" aria-labelledby="rq"><button data-a="menos" aria-label="Menos gente">−</button><output id="qt">Todos</output><button data-a="mais" aria-label="Mais gente">+</button></div></div>
+<div class="grupo clima" role="group" aria-label="Tipo de jogo"><button class="op" data-a="clima" data-c="blefe">Blefe</button><button class="op" data-a="clima" data-c="resenha">Resenha</button><button class="op" data-a="clima" data-c="estrategia">Estratégia</button></div>
+<button class="sorte" id="sorte" data-a="sorte">Escolhe pra gente</button></div></div><div class="vh" id="diz" role="status"></div>
+<main class="muro parede"><p class="proibido" aria-hidden="true">Proibido colar cartaz</p>
+<h2 class="vh">Jogos</h2><ul class="cartazes" id="jogos"></ul>
+<p class="nada" id="nada" hidden>Nenhum jogo serve para esse grupo. <button class="op" data-a="limpa" style="color:var(--azul2);border-color:var(--azul2)">Mostrar todos</button></p>
+<h2 class="vh">Em breve</h2><ul class="cartazes brv" id="breve"></ul></main>
+<footer><div class="muro"><p>Cada um joga no próprio celular. Quem cria a sala manda o link ou as 4 letras para a turma.</p></div></footer>
+<dialog id="dlg"></dialog>
+<script>/*JS*/</script></body></html>

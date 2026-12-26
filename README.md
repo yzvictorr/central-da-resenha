@@ -2,6 +2,8 @@
 
 Todos os jogos de futebol da turma num lugar só: um muro de várzea com um cartaz para cada jogo.
 
+🌐 **Abrir:** https://central-da-resenha.vercel.app
+
 ## O que dá para fazer
 - **Abrir qualquer jogo** pelo cartaz. A central só leva até o site do jogo, então ela abre rápido e cada jogo continua no próprio endereço.
 - **Entrar com o código da sala** sem saber de qual jogo é: digite as 4 letras e a central pergunta aos servidores de todos os jogos ao mesmo tempo. Se dois jogos tiverem o mesmo código, os dois aparecem, com o nome de quem criou.

@@ -4,6 +4,7 @@ html{-webkit-text-size-adjust:100%}
 body{margin:0;color:var(--tinta);font:500 16px/1.45 Archivo,system-ui,sans-serif;background-color:var(--cal);background-image:var(--reboco),linear-gradient(#f3eee1,#e6deca);min-height:100vh;overflow-x:hidden}
 button,input{font:inherit;color:inherit}button{cursor:pointer}
 :focus-visible{outline:3px solid var(--am);outline-offset:3px;box-shadow:0 0 0 3px var(--tinta)}
+[hidden]{display:none!important}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .muro{max-width:1240px;margin:0 auto;padding:0 28px}
 

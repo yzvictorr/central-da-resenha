@@ -21,7 +21,7 @@ Todos os jogos de futebol da turma num lugar só: um muro de várzea com um cart
 | [Concentração](https://concentracao-jogo.vercel.app) | 2 a 16 |
 | [Brasileirão Imobiliário](https://brasileirao-imobiliario.vercel.app) | 2 a 16 |
 | [Prancheta FC](https://pranchetafc-jogo.vercel.app) | 1 a 20 |
-| Vestiário em Chamas | em breve, 4 a 16 |
+| [Vestiário em Chamas](https://vestiario-em-chamas.vercel.app) | 4 a 16 |
 
 A duração (rápida, média, longa) é uma estimativa e fica em `src/jogos.js`.
 

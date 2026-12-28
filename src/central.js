@@ -23,6 +23,7 @@ function monta() {
   const it = (j, i) => `<li data-k="${j.k}">${cartaz(j, i)}</li>`;
   $("#jogos").innerHTML = JOGOS.map((j, i) => j.breve ? "" : it(j, i)).join("");
   $("#breve").innerHTML = JOGOS.map((j, i) => j.breve ? it(j, i) : "").join("");
+  if (!JOGOS.some(j => j.breve)) { $("#breve").previousElementSibling.hidden = $("#breve").hidden = true; }
 }
 function filtra() {
   $("#qt").textContent = UI.q || "Todos"; let n = 0;

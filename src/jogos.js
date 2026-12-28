@@ -10,7 +10,7 @@ const JOGOS = [
   { k: "prancheta", n: "Prancheta FC", d: "Reconstrua um clube, dispute reforços e viva a temporada mês a mês.", min: 1, max: 20, clima: "estrategia", dur: 3, url: "https://pranchetafc-jogo.vercel.app", srv: "https://reconstroi-fc-salas.victor-rodrigues38.workers.dev" },
   { k: "bi", n: "Brasileirão Imobiliário", d: "Compre clubes, levante arenas e quebre os amigos no aluguel.", min: 2, max: 16, clima: "estrategia", dur: 3, url: "https://brasileirao-imobiliario.vercel.app", srv: "https://brasileirao-imobiliario-salas.victor-rodrigues38.workers.dev" },
   { k: "conc", n: "Concentração", d: "Super Trunfo, Olheiro, Espião e outros jogos rápidos de resenha.", min: 2, max: 16, clima: "resenha", dur: 1, url: "https://concentracao-jogo.vercel.app", srv: "https://concentracao-salas.victor-rodrigues38.workers.dev" },
-  { k: "vestiario", n: "Vestiário em Chamas", d: "O intervalo acabou de começar e está tudo pegando fogo. Corre!", min: 4, max: 16, clima: "resenha", dur: 1, breve: 1 }
+  { k: "vestiario", n: "Vestiário em Chamas", d: "O intervalo acabou de começar e está tudo pegando fogo. Corre!", min: 4, max: 16, clima: "resenha", dur: 1, url: "https://vestiario-em-chamas.vercel.app", srv: "https://vestiario-em-chamas-salas.victor-rodrigues38.workers.dev" }
 ];
 const CLIMA = { blefe: "Blefe", resenha: "Resenha", estrategia: "Estratégia" };
 const DUR = { 1: "Partida rápida", 2: "Partida média", 3: "Partida longa" };

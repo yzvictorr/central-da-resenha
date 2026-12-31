@@ -25,6 +25,16 @@ Todos os jogos de futebol da turma num lugar só: um muro de várzea com um cart
 
 A duração (rápida, média, longa) é uma estimativa e fica em `src/jogos.js`.
 
+## Conta e placar da resenha
+Quem entra na Central (Discord ou Google) abre os jogos já logado, e cada partida vale ponto no placar da turma: por mês ou desde o começo, geral ou de um jogo só. O login e os pontos ficam no servidor do Prancheta (veja "Contas e ranking de todos os jogos" no README dele).
+- `src/placar.js` e `src/placar.css`: botão da conta, tabela, amigos e a passagem do login para os jogos.
+- `conta: 1`, em `src/jogos.js`, marca os jogos que aceitam o login. Hoje são os 9.
+- O Sintonia em grupo não dá ponto: aparece como recorde da turma, quando o Sintonia está escolhido no placar.
+- `/?entrar=guerra.ABCD` é o endereço que os jogos usam para pedir o login e voltar para a sala.
+
+## O que mudou nos jogos
+A Central lê o `novidades.json` de cada site. Jogo atualizado há pouco ganha o selo "Atualizado" no cartaz e um aviso no topo, até a pessoa ver. A seção "O que mudou nos jogos" lista as atualizações. Não é preciso mexer na Central quando um jogo muda: basta a entrada nova em `src/novidades.json` do jogo.
+
 ## Como mexer
 - `src/jogos.js`: a lista de jogos. Um jogo novo é uma linha aqui, a marca em `src/marcas/`, o ícone em `src/icones/` e o fundo do cartaz em `src/cartazes.css`.
 - `src/muro.css` e `src/index.html`: o muro. `src/central.js`: filtros, sorteio e busca da sala.

@@ -1,0 +1,20 @@
+/* Central: o muro à noite */
+html.nova{--cal:#232a4d;--papel:#f7f2e4}
+html.nova body{background-color:#232a4d!important;background-image:linear-gradient(#10142cd9,#1a2040b3 60%,#10142ce6),repeating-linear-gradient(0deg,#0000 0 34px,#12162f 34px 37px),repeating-linear-gradient(90deg,#39406b 0 86px,#12162f 86px 89px),linear-gradient(#39406b,#39406b)!important}
+html.nova h1{color:#ff5a45;text-shadow:2px 2px 0 #10142c,4px 4px 0 #1b4f9c,6px 6px 0 #1b4f9c,8px 8px 0 #1b4f9c}
+html.nova h1 small{color:#ffd35a}html.nova .sub{color:#e6ebff}
+html.nova .proibido{color:#9fb2ee;opacity:.8}html.nova .nada{color:#fff}html.nova .nada .op{color:#fff!important;border-color:#fff!important}
+html.nova .placar>h2,html.nova .mudou>h2{color:#ffd35a!important}
+html.nova .faixa{background-color:#173f80}
+html.nova .topo{position:relative}
+/* varal de lâmpadas */
+html.nova .varal{position:absolute;left:0;right:0;top:0;height:74px;width:100%;pointer-events:none;overflow:visible}
+/* cartazes: apagados, e a luz em um de cada vez */
+html.nova .cartazes li{position:relative;transition:filter .35s}
+html.nova .cartazes{row-gap:54px;padding-top:44px}
+html.nova .cartazes li .cz{filter:brightness(.74) saturate(.92) drop-shadow(0 6px 8px #0009)}
+html.nova .cartazes li.luz .cz,html.nova .cartazes li.gira .cz{filter:brightness(1.1) drop-shadow(0 0 26px #ffdd8a99)}
+html.nova .poste{position:absolute;left:50%;top:-42px;width:150px;height:60px;transform:translateX(-50%);z-index:4;pointer-events:none}
+html.nova .cartazes li.luz::before{content:"";position:absolute;left:-9%;right:-9%;top:0;bottom:-6%;z-index:2;pointer-events:none;background:linear-gradient(#ffe9a877,#ffe9a81c 70%,#0000);clip-path:polygon(37% 0,63% 0,100% 100%,0 100%);mix-blend-mode:screen}
+html.nova footer{background-color:#0d1126}
+@media(max-width:700px){html.nova .cartazes{row-gap:46px}html.nova .poste{width:112px;top:-34px;height:46px}}

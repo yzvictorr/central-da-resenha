@@ -90,7 +90,24 @@ function codigo() {
   if (v.length === 4) procura(v); else { busca++; $("#res").textContent = ""; }
 }
 
-monta(); filtra();
+/* novidades: cada jogo publica o próprio novidades.json (o mais novo primeiro), então a central se atualiza sozinha */
+const NOV = {}, novId = k => NOV[k][0].d + " " + NOV[k][0].t, limpo = t => esc(t).replace(/&lt;(\/?b)&gt;/g, "<$1>"), dias = d => (Date.now() - new Date(d + "T12:00:00")) / 864e5;
+const novo = k => !!NOV[k] && dias(NOV[k][0].d) < 21 && LS.get("ct_nov_" + k) !== novId(k);
+const dia = d => { const [, m, x] = d.split("-"); return +x + " de " + ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"][m - 1]; };
+function visto(k) { if (NOV[k]) { LS.set("ct_nov_" + k, novId(k)); selos(); } }
+function selos() { JOGOS.forEach(j => { const a = document.querySelector(`li[data-k="${j.k}"] .cz`), s = a && a.querySelector(".atual"); if (!a) return; if (novo(j.k) && !s) a.insertAdjacentHTML("beforeend", `<span class="atual">Atualizado</span>`); else if (!novo(j.k) && s) s.remove(); }); }
+async function novidades() {
+  await Promise.all(JOGOS.filter(j => !j.breve).map(async j => { try { const r = await fetch(j.url + "/novidades.json", { signal: AbortSignal.timeout(8000) }), L = r.ok ? await r.json() : null; if (Array.isArray(L) && L[0] && L[0].d && Array.isArray(L[0].i)) NOV[j.k] = L; } catch (e) { } }));
+  const L = JOGOS.filter(j => NOV[j.k]).sort((a, b) => NOV[b.k][0].d.localeCompare(NOV[a.k][0].d) || NOV[b.k][0].i.length - NOV[a.k][0].i.length); if (!L.length) return;
+  $("#lmud").innerHTML = L.map(j => { const [n, ...v] = NOV[j.k], its = x => `<ul>${x.i.map(t => `<li>${limpo(t)}</li>`).join("")}</ul>`;
+    return `<li><details data-nov="${j.k}"><summary>${ICONES[j.k]}<span><b>${esc(j.n)}</b>${esc(n.t)}</span><time datetime="${esc(n.d)}">${dia(n.d)}</time></summary><div>${its(n)}${v.slice(0, 2).map(x => `<h3>${esc(x.t)} <small>${dia(x.d)}</small></h3>${its(x)}`).join("")}<a class="bt v" href="${j.url}" data-ir="${j.k}">Jogar</a></div></details></li>`; }).join("");
+  $("#mudou").hidden = false; const P = L.filter(j => novo(j.k)); selos();
+  if (P.length) { const a = $("#aviso"); a.innerHTML = P.length === 1 ? `<b>${esc(P[0].n)}</b> foi atualizado` : `<b>${P.length} jogos</b> foram atualizados`; a.hidden = false; }
+}
+$("#lmud").addEventListener("toggle", e => { if (e.target.open) visto(e.target.dataset.nov); }, true);
+$("#jogos").addEventListener("click", e => { const li = e.target.closest("li[data-k]"); if (li) visto(li.dataset.k); });
+
+monta(); filtra(); novidades();
 $("#code").addEventListener("input", codigo);
 document.addEventListener("click", e => {
   const b = e.target.closest("[data-a]"); if (!b) { if (e.target === $("#dlg")) $("#dlg").close(); return; }

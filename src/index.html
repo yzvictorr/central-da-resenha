@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Allerta+Stencil&family=Anton&family=Archivo:wght@500;600;700&family=Shrikhand&display=swap" rel="stylesheet">
 <style>/*CSS*/</style></head><body>
-<header class="muro topo"><div><h1><small>Central da</small>Resenha</h1><p class="sub">Todos os jogos da turma no mesmo muro. Escolha um cartaz e chame o pessoal.</p></div>
+<header class="muro topo"><div class="conta" id="conta"></div><div><h1><small>Central da</small>Resenha</h1><p class="sub">Todos os jogos da turma no mesmo muro. Escolha um cartaz e chame o pessoal.</p><a class="aviso" id="aviso" href="#mudou" hidden></a></div>
 <section class="placa"><h2>Recebeu um código?</h2><div class="cod f"><i></i><i></i><i></i><i></i><label class="vh" for="code">Código da sala, 4 letras</label><input id="code" type="text" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" inputmode="text"></div><div class="res" id="res" role="status">Digite as 4 letras e eu acho o jogo.</div></section></header>
 <div class="faixa"><div class="muro">
 <div class="grupo"><span class="rot" id="rq">Quantos vão jogar?</span><div class="qt" role="group" aria-labelledby="rq"><button data-a="menos" aria-label="Menos gente">−</button><output id="qt">Todos</output><button data-a="mais" aria-label="Mais gente">+</button></div></div>
@@ -17,7 +17,9 @@
 <main class="muro parede"><p class="proibido" aria-hidden="true">Proibido colar cartaz</p>
 <h2 class="vh">Jogos</h2><ul class="cartazes" id="jogos"></ul>
 <p class="nada" id="nada" hidden>Nenhum jogo serve para esse grupo. <button class="op" data-a="limpa" style="color:var(--azul2);border-color:var(--azul2)">Mostrar todos</button></p>
-<h2 class="vh">Em breve</h2><ul class="cartazes brv" id="breve"></ul></main>
+<h2 class="vh">Em breve</h2><ul class="cartazes brv" id="breve"></ul>
+<section class="placar" id="placar"></section>
+<section class="mudou" id="mudou" hidden><h2>O que mudou nos jogos</h2><ul id="lmud"></ul></section></main>
 <footer><div class="muro"><p>Cada um joga no próprio celular. Quem cria a sala manda o link ou as 4 letras para a turma.</p></div></footer>
 <dialog id="dlg"></dialog>
 <script>/*JS*/</script></body></html>
